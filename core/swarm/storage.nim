@@ -1,4 +1,4 @@
-## A private local session directory with atomic checkpoints and a single writer.
+## a private local session directory with atomic checkpoints and a single writer.
 import std/[json, os, posix, strutils, tempfiles]
 import core/swarm/workflow
 

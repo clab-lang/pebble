@@ -1,4 +1,4 @@
-## Small dependency graphs proposed by the architect and checked by the host.
+## small dependency graphs proposed by the architect and checked by the host.
 import std/[json, sets, strutils]
 
 type

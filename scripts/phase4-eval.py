@@ -130,7 +130,7 @@ def main():
                                                match[1], "--json"], env=env, capture_output=True, text=True)
                         if read.returncode == 0:
                             status = json.loads(read.stdout)
-                # Separate process and state. Hidden assertions never appear in the agent's argv or log.
+                # isolate process and state to keep hidden assertions out of the agent's argv and log.
                 env["XDG_STATE_HOME"] = str(run / "holdout-state")
                 with (run / "holdout.json").open("w") as log:
                     evaluated = subprocess.run([str(args.verifier.resolve()), "swarm", "objective",

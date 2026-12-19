@@ -1,4 +1,4 @@
-## One asynchronous worker that sleeps on scheduler notification while idle.
+## one asynchronous worker that sleeps on scheduler notification while idle.
 
 import std/[asyncdispatch, options]
 import core/[backend, tasks]
@@ -22,13 +22,13 @@ proc processNext*(queue: TaskQueueRef; generate: GenerateProc): Future[bool] {.a
     try:
       queue[].complete(task.id, task.attempt, output)
     except InvalidTaskStateError:
-      # The task was cancelled or superseded while the provider was working.
+      # the task was cancelled or superseded while the provider was working.
       discard
   except CatchableError as error:
     try:
       queue[].setFailed(task.id, task.attempt, error.msg)
     except InvalidTaskStateError:
-      # Ignore late failures from a cancelled or superseded attempt.
+      # ignore failures from cancelled or superseded attempts.
       discard
   return true
 

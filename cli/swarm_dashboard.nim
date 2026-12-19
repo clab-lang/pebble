@@ -1,4 +1,4 @@
-## Flight deck layout. Each animation is sourced from a real workflow event.
+## terminal dashboard layout driven by workflow events.
 import std/[json, math, monotimes, strutils, times, unicode]
 import cli/swarm_canvas
 import core/swarm/[conversation, search, workflow]

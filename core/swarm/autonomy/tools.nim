@@ -1,4 +1,4 @@
-## Workspace tools. Commands run only from operator-provided argv under Bubblewrap.
+## workspace tools run only operator-provided argv under Bubblewrap.
 import std/[algorithm, asyncdispatch, json, monotimes, os, osproc, sha1, strutils, tempfiles, times]
 import posix
 import core/swarm/ollama
@@ -38,7 +38,7 @@ proc openChild(fd: cint; name: string; flags: cint): cint =
   if result < 0: raiseOSError(osLastError(), name)
 
 proc rootFd(space: Workspace): cint =
-  # Walk from / so replacing an ancestor with a symlink fails too.
+  # walk from / so replacing an ancestor with a symlink fails too.
   result = posix.open("/".cstring, O_RDONLY or directoryFlag or O_CLOEXEC)
   if result < 0: raiseOSError(osLastError())
   try:
@@ -126,7 +126,7 @@ proc field(args: JsonNode; key: string; limit: int): string =
   value.getStr
 
 proc snapshotInto*(space: Workspace; snapshot: string) =
-  ## The host supplies a fresh, private directory. Never copy symlinks or hardlinks.
+  ## copy into the host's fresh private directory, excluding symlinks and hardlinks.
   if symlinkExists(snapshot) or not dirExists(snapshot):
     raise newException(ValueError, "Expected a private snapshot directory.")
   for _ in walkDir(snapshot): raise newException(ValueError, "Snapshot directory is not empty.")
@@ -254,7 +254,7 @@ proc call*(space: Workspace; request: JsonNode; deadline: MonoTime;
             content = current[0 ..< first] & text & current[first + old.len .. ^1]
           if content.len > maxText or current == content:
             raise newException(ValueError, "Replacement is oversized or makes no change.")
-          # The journal lives outside the project, in the private run directory.
+          # the journal lives outside the project, in the private run directory.
           let snapshot = space.artifacts.parentDir / ("backup-" & $started.ticks & ".txt")
           writeFile(snapshot, current)
           name = ".leswarm-" & $started.ticks

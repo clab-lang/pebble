@@ -1,4 +1,4 @@
-## Pack prioritized structured fields without cutting JSON or UTF-8 sequences.
+## pack prioritized structured fields without cutting JSON or UTF-8 sequences.
 import std/[json]
 
 type ContextField* = tuple[key: string, value: JsonNode]

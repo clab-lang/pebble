@@ -1,4 +1,4 @@
-## Monochrome terminal cells and row-differential ANSI output.
+## monochrome terminal cells and row-differential ANSI output.
 import std/[strutils, unicode]
 
 type
@@ -121,7 +121,7 @@ proc draw*(canvas: var Canvas; sky: Sky; left, top: int) =
             bits = bits or brailleDot[dx][dy]
             peak = max(peak, level)
       if bits > 0:
-        # Keep a bright emitter from lighting nearby dim orbit points.
+        # keep bright emitters from lighting nearby dim points.
         if peak >= 4:
           bits = 0
           for dx in 0..1:

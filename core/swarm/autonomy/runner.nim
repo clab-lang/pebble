@@ -1,4 +1,4 @@
-## A deterministic stage graph. Model messages are proposals; tools produce evidence.
+## deterministic stages where models propose actions and tools provide evidence.
 import std/[algorithm, asyncdispatch, json, jsonutils, monotimes, os, strutils, tempfiles, times]
 import core/swarm/[conversation, ollama, storage]
 import core/swarm/autonomy/[tools, context, diagnostics, knowledge, graph, specialists, cascade, repairrules, artifacts]
@@ -346,8 +346,8 @@ proc execute*(run: Objective; path: string; installed: JsonNode; override = "";
       let inventory = await space.call(%*{"tool":"list"}, deadline)
       if inventory.output.strip.len > 0:
         run.note("check", "Baseline check on the existing workspace", observe)
-        # Preflight only collects evidence. A checked mechanical repair still
-        # reaches the same independent review and normal terminal gate below.
+        # preflight collects evidence only, so a checked mechanical repair still
+        # requires independent review and the normal terminal gate.
         let goal = run.goal.toLowerAscii
         let syntaxRepair = (goal.startsWith("fix ") or goal.startsWith("repair ")) and not run.decompose and not run.orderedArtifacts
         let baseline = await run.checkCandidate(space, deadline, path, observe, syntaxRepair)
@@ -528,8 +528,8 @@ proc execute*(run: Objective; path: string; installed: JsonNode; override = "";
           source = existing.output[newline+1 .. ^1]
           revision = existing.output[9 ..< newline]
           instruction.add " Fix the diagnosed defect without changing unrelated working behavior."
-        # Prioritize the current file and compiler evidence ahead of dependency
-        # excerpts. A full-file rewrite requires the entire current revision.
+        # prioritize the current file and compiler evidence over dependency
+        # excerpts because a full-file rewrite requires the entire current revision.
         let prompt = compileContext([
           ("target", %target), ("unit_goal", %run.units[unitIndex].criterion),
           ("objective", %run.goal.prefix(min(2200, budget div 3))),
@@ -660,7 +660,7 @@ proc execute*(run: Objective; path: string; installed: JsonNode; override = "";
               batch.add %*{"tool":name,"path":toolPath,"ok":false,
                 "output":"Use a bounded splice at the compiler location or an exact replacement first."}
               continue
-            if name == "check": continue # Native verifier decides when to run the configured command.
+            if name == "check": continue # the native verifier decides when to run the configured command.
             run.chargeTool()
             inc run.modelScores[score].actions
             run.note("tool", name & " " & toolPath, observe)
@@ -678,7 +678,7 @@ proc execute*(run: Objective; path: string; installed: JsonNode; override = "";
             let bounded = outcome.output[0 ..< min(outcome.output.len, 2600)]
             batch.add %*{"tool":name, "path":toolPath, "ok":outcome.ok,
               "output":bounded, "milliseconds":outcome.milliseconds}
-            # Journal mutations before requesting the next action.
+            # journal mutations before requesting the next action.
             run.evidence.add %*{"tool":name, "path":toolPath, "ok":outcome.ok,
               "output":bounded[0 ..< min(bounded.len, 500)]}
             if run.evidence.len > 16: run.evidence.delete(0)
@@ -855,7 +855,7 @@ proc execute*(run: Objective; path: string; installed: JsonNode; override = "";
             batches.setLen(0)
             run.note("repair", "Reviewer requested repairs.", observe)
           else:
-            # Recheck after a restart into the reviewer stage rather than
+            # recheck when resuming the reviewer stage instead of
             # trusting verification from an earlier workspace state.
             if not checkPassed and run.permission == commands:
               let result = await run.checkCandidate(space, deadline, path, observe, false)

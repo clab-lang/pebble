@@ -1,4 +1,4 @@
-## Bounded integer-list programs. All operations are implemented by Pebble.
+## bounded integer-list programs using Pebble's built-in operations.
 import std/[algorithm, json, sets, strutils]
 
 type

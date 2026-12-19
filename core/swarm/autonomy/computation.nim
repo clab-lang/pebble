@@ -1,4 +1,4 @@
-## Explicit integer expressions, without interpreting user text as code.
+## explicit integer expressions, without interpreting user text as code.
 import std/[strutils]
 import core/swarm/conversation
 

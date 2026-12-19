@@ -1,4 +1,4 @@
-# Package
+
 version       = "0.1.0"
 author        = "Pebble contributors"
 description   = "A local-first asynchronous AI coding harness"

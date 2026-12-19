@@ -1,4 +1,4 @@
-## Native Ollama API for constrained and streaming inference on loopback.
+## native Ollama API for constrained and streaming inference on loopback.
 import std/[asyncdispatch, asyncstreams, httpclient, json, monotimes, strutils]
 
 type
@@ -131,7 +131,7 @@ proc chat*(model: string; messages, format: JsonNode; seed, cap: int;
   raise newException(IOError, "Ollama stream ended without a final usage record")
 
 proc pull*(model: string; deadline: MonoTime): Future[void] {.async.} =
-  ## Called by the setup workflow after the user explicitly requests a download.
+  ## called by the setup workflow after the user explicitly requests a download.
   let http = client()
   defer: http.close()
   let payload = %*{"model": model, "stream": false}

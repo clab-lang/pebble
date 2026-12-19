@@ -1,4 +1,4 @@
-## Terminal entry point for Pebble's bounded orchestration lab.
+## terminal entry point for Pebble's bounded orchestration lab.
 import std/[asyncdispatch, json, jsonutils, monotimes, os, sequtils, strutils, terminal, times]
 import cli/[swarm_dashboard, swarm_tui, autonomy_cli]
 import core/swarm/[benchmark, conversation, lab, ollama, puzzle, search, storage, workflow]
@@ -187,7 +187,7 @@ proc tui(args: seq[string]): Future[int] {.async.} =
     if option.startsWith("--mode="): strategy = options.modes[0]
   if modelOverride.len > 0: preferences.model = modelOverride
   var profile = options.profile
-  # Saved assignments apply unless the launch explicitly supplies a profile or model.
+  # saved assignments apply unless the launch explicitly supplies a profile or model.
   let explicitProfile = optionsArgs.anyIt(it.startsWith("--profile=") or it.startsWith("--model="))
   if not explicitProfile:
     let choices = installed.eligibleChatModels

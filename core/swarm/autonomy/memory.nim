@@ -1,4 +1,4 @@
-## Opt-in metadata memory. Never stores objectives, prompts, tests or patches.
+## opt-in metadata memory that excludes objectives, prompts, tests and patches.
 import std/[json, os, algorithm]
 import core/swarm/[conversation, storage]
 import core/swarm/autonomy/runner

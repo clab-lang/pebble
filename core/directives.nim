@@ -1,4 +1,4 @@
-## Pure parsing helpers for inline Pebble directives.
+## pure parsing helpers for inline Pebble directives.
 
 import std/[options, strutils]
 import core/tasks
@@ -11,8 +11,8 @@ type Directive* = object
 const CommentMarkers = ["#", "//", "--"]
 
 proc parseDirective*(sourceLine: string): Option[Directive] =
-  ## Parse a complete comment line beginning with @implement or @ask.
-  ## Returns none for code, unrelated comments, malformed directives, or empty prompts.
+  ## parse a complete comment line beginning with @implement or @ask.
+  ## return none for code, unrelated comments, malformed directives, or empty prompts.
   let line = sourceLine.strip(leading = true, trailing = false)
 
   for marker in CommentMarkers:
@@ -50,7 +50,7 @@ proc parseDirective*(sourceLine: string): Option[Directive] =
   none(Directive)
 
 proc renderAskComment*(directive: Directive; answer: string): string =
-  ## Format an answer as one or more comment lines using the directive's marker.
+  ## format an answer as comment lines using the directive's marker.
   if directive.kind != tkAsk:
     raise newException(ValueError, "comment answers are only valid for @ask directives")
 

@@ -1,4 +1,4 @@
-## Local HTTP API for the task scheduler.
+## local HTTP API for the task scheduler.
 
 import std/[asynchttpserver, asyncdispatch, httpcore, json, options,
             strutils, sysrand, uri, sequtils]

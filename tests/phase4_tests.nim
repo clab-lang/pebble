@@ -21,7 +21,7 @@ suite "Phase IV compiler intelligence":
     check item.actual == "(string, bool)"
     check item.expected == "(string, int)"
     check "%* macro" in $nimKnowledge("Build a Nim JSON CLI", item)
-    # Keep the catalog's generic example executable against the installed Nim library.
+    # keep the catalog's generic example executable against the installed Nim library.
     let sample = %*{"label": "blue", "count": 2, "enabled": true}
     check parseJson($sample)["enabled"].getBool
 

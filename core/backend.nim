@@ -1,4 +1,4 @@
-## Non-streaming OpenAI-compatible chat backend.
+## non-streaming OpenAI-compatible chat backend.
 
 import std/[asyncdispatch, httpclient, json, options, os, strutils, uri]
 import core/tasks

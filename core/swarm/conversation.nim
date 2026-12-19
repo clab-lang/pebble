@@ -1,4 +1,4 @@
-## Local text conversations. The verified-run workflow is a separate execution route.
+## local text conversations, separate from the verified-run workflow.
 import std/[algorithm, json, jsonutils, os, posix, strutils]
 import std/tempfiles
 import core/swarm/[ollama, puzzle, storage, workflow]
@@ -149,7 +149,7 @@ proc externalAction*(text: string): string =
       return "I can help with the objective in text. This conversation has no shell, file, web, or messaging access."
 
 proc directList*(text: string): string =
-  ## An unambiguous operation with a literal list needs no model or examples.
+  ## an unambiguous operation with a literal list needs no model or examples.
   let opening = text.find('[')
   if opening <= 0: return
   var intent = text[0 ..< opening].strip(chars = {' ', '\t', ':', '\n'}).toLowerAscii

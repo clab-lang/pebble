@@ -1,4 +1,4 @@
-## Terminal input and session controls. Rendering runs on its own frame clock.
+## terminal input and session controls with an independent render clock.
 import std/[algorithm, asyncdispatch, base64, json, monotimes, os, strutils, terminal, times, unicode]
 import posix
 import posix/termios

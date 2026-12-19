@@ -1,4 +1,4 @@
-## Manifest-driven, strict 500M inference experiments. No online inference or execution of generated text.
+## manifest-driven 500M inference experiments without online inference or generated-code execution.
 import std/[asyncdispatch, json, jsonutils, monotimes, sets, strutils]
 import core/swarm/[benchmark, ollama, puzzle, search, workflow]
 
@@ -43,8 +43,8 @@ proc parseTrials(root: JsonNode): seq[Trial] =
     result.add trial
 
 proc retrieveDemo(objective: string; scalar: bool; output: OutputStyle): string =
-  # Demonstrations exercise generic primitives against known input/output pairs.
-  # They never come from a suite or model generation.
+  # demonstrations exercise generic primitives against known input/output pairs.
+  # they never come from a suite or model generation.
   type Demo = tuple[objective: string, steps: seq[string], example: Example]
   let library: seq[Demo] = @[
     ("Double each value and reverse order", @["double", "reverse"],

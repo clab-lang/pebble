@@ -1,4 +1,4 @@
-## Explicit operator authorizations for the workspace runner.
+## explicit operator authorizations for the workspace runner.
 import std/[asyncdispatch, json, monotimes, os, strutils, times]
 import core/swarm/ollama
 import core/swarm/autonomy/[providers, runner, tools, cascade, repairrules, exploration, memory, computation, graph]

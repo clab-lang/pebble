@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run each configuration serially against the same operator-authored checks.
+# run each configuration serially against the same operator-authored checks.
 set -eu
 if [ "$#" -ne 1 ]; then
   printf 'Usage: bash scripts/objective-comparison.sh INSTALLED_MODEL_TAG\n' >&2

@@ -1,4 +1,4 @@
-## Bounded execution budgets and tier policy.
+## bounded execution budgets and tier policy.
 import std/[json, strutils]
 
 type

@@ -1,4 +1,4 @@
-## Independent sequential candidates. Only the passing private workspace is selected.
+## run sequential candidates independently and select only a passing private workspace.
 import std/[asyncdispatch, json, os, tempfiles]
 import core/swarm/autonomy/[runner, tools, cascade]
 

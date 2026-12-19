@@ -1,4 +1,4 @@
-## Install-local specialist registration and measured per-objective routing.
+## install-local specialist registration and measured per-objective routing.
 import std/[json, strutils]
 
 type ModelScore* = object

@@ -1,4 +1,4 @@
-## Alternate generation protocol. It only produces ordinary workspace tool requests.
+## alternate generation protocol limited to workspace tool requests.
 import std/[json, strutils]
 
 proc bundleActions*(text: string): JsonNode =

@@ -1,4 +1,4 @@
-## Bounded, example-driven synthesis over a typed list algebra.
+## bounded, example-driven synthesis over a typed list algebra.
 import std/[algorithm, asyncdispatch, json, monotimes, sets, times]
 import core/swarm/[ollama, puzzle]
 
@@ -32,7 +32,7 @@ proc score(node: var Node; examples: seq[Example]) =
     if gap == 0: inc node.passed
 
 proc signature(node: Node): string =
-  # Full observed outputs identify this equivalence class. No hash-only pruning.
+  # use full observed outputs to identify equivalence classes without hash-only pruning.
   for value in node.values: result.add $value.toWire & ";"
 
 proc remember(stats: var SearchStats; node: Node) =
@@ -47,7 +47,7 @@ proc catalog(examples: seq[Example]; hint: seq[string]): seq[Operation] =
   let scalar = examples[0].scalar
   var vocabulary = @operations
   if scalar: vocabulary.add reductions
-  # Named arguments outside 1–5 are accepted in submitted programs. Search
+  # submitted programs accept named arguments outside 1–5. the search
   # extends the catalog with observed output lengths using the same algebra.
   if not scalar:
     for example in examples:
@@ -61,7 +61,7 @@ proc catalog(examples: seq[Example]; hint: seq[string]): seq[Operation] =
       result.add op
 
 proc unreachable(node: Node; examples: seq[Example]): bool =
-  # No primitive can increase a list's cardinality.
+  # no primitive can increase a list's cardinality.
   if examples[0].scalar: return false
   for index, value in node.values:
     if value.items.len < examples[index].expected.len: return true

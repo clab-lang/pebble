@@ -1,4 +1,4 @@
-## Deterministic schedule, verification, budget accounting and recovery.
+## deterministic schedule, verification, budget accounting and recovery.
 import std/[asyncdispatch, json, jsonutils, monotimes, strutils, times]
 import core/swarm/[ollama, puzzle, search]
 

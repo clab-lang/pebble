@@ -1,6 +1,6 @@
-## Fixed-suite comparison. Holdout examples never enter workflow state or prompts.
+## fixed-suite comparison that keeps holdout examples out of workflow state and prompts.
 import std/[asyncdispatch, json, jsonutils, monotimes, strutils, times]
-# The bundled SHA-1 is used only as a fixture fingerprint.
+# the bundled SHA-1 is used only as a fixture fingerprint.
 {.push warning[Deprecated]: off.}
 import std/sha1
 {.pop.}

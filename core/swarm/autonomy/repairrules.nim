@@ -1,4 +1,4 @@
-## Versioned, compiler-grounded rules. A proposal is never a verification result.
+## versioned compiler rules that propose repairs for later verification.
 import std/[json, strutils]
 import core/swarm/autonomy/diagnostics
 
@@ -107,8 +107,8 @@ proc progressed*(before, after: Diagnostic; previous, current: string; passed: b
   if passed: return true
   if before.message.len == 0: return false
   if after.message.len == 0:
-    # A different command failure is not enough. Require Nim's successful
-    # compiler record before treating a behavioral failure as forward motion.
+    # require Nim's successful compiler record before treating a behavioral failure
+    # as progress.
     return "[SuccessX]" in current
   if before.fingerprint(previous) == after.fingerprint(current): return false
   if before.at.path != after.at.path: return false

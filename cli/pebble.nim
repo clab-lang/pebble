@@ -101,7 +101,7 @@ when isMainModule:
       waitFor runBatch(if args.len > 1: args[1 .. ^1] else: @[])
     elif args[0] == "swarm":
       let status = swarmMain(args[1 ..< args.len])
-      # Nim saturates POSIX exit codes to a signed byte. Preserve shell code 130.
+      # preserve shell code 130 through Nim's signed exit code conversion.
       quit(cast[int8](status.uint8).int)
     elif args[0] == "serve":
       serve(if args.len > 1: args[1 .. ^1] else: @[])

@@ -1,4 +1,4 @@
-## Language knowledge from a small reviewed catalog and the installed Nim sources.
+## language knowledge from a small reviewed catalog and the installed Nim sources.
 import std/[os, strutils, json]
 import core/swarm/autonomy/diagnostics
 

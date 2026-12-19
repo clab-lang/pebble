@@ -1,4 +1,4 @@
-## Compiler diagnostics and bounded source evidence for repair.
+## compiler diagnostics and bounded source evidence for repair.
 import std/[strutils, json, sha1]
 
 type
@@ -70,7 +70,7 @@ proc focus*(d: Diagnostic): SourcePosition =
 
 proc fingerprint*(d: Diagnostic; output: string): string =
   if d.message.len == 0:
-    # Preserve semantic assertion failures while discarding toolchain progress noise.
+    # preserve semantic assertion failures while discarding toolchain progress noise.
     for line in output.splitLines():
       if "[FAILED]" in line or "AssertionDefect" in line or "Error:" in line:
         return $secureHash(line.strip)
@@ -105,7 +105,7 @@ proc packet*(d: Diagnostic; source, revision: string): JsonNode =
     "source":context,"declarations":declarations,"suggestions":d.suggestions,"omitted":d.omitted}
 
 proc syntaxCandidate*(d: Diagnostic; source, revision: string): JsonNode =
-  ## Repair only a compiler-identified missing procedure body delimiter.
+  ## repair only a compiler-identified missing procedure body delimiter.
   if d.category != "syntax.indentation" or "forgot a '='" notin d.message or
       d.related.path != d.at.path or d.related.line <= 0 or d.at.line != d.related.line + 1:
     return newJNull()
@@ -122,7 +122,7 @@ proc syntaxCandidate*(d: Diagnostic; source, revision: string): JsonNode =
     "count":1,"text":signature & " ="}
 
 proc typeCandidate*(d: Diagnostic; source, revision: string): JsonNode =
-  ## A JSON array conversion is only proposed for an exact static type mismatch
+  ## propose a JSON array conversion only for an exact static type mismatch
   ## on a bare, one-line parseJson expression.
   if d.actual != "JsonNode" or d.expected != "seq[JsonNode]" or d.at.line <= 0:
     return newJNull()
@@ -133,7 +133,7 @@ proc typeCandidate*(d: Diagnostic; source, revision: string): JsonNode =
   if start < 0 or not line.endsWith(")") or '#' in line: return newJNull()
   let prefix = line[0 ..< start].strip
   if prefix != "return" and not prefix.endsWith("="): return newJNull()
-  # Only call extraction on the result of parseJson, never on a larger expression.
+  # only call extraction on the result of parseJson, never on a larger expression.
   var depth = 0
   var quotedString, escape = false
   for index in start + "parseJson".len .. line.high:

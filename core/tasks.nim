@@ -1,4 +1,4 @@
-## In-memory FIFO scheduler and authoritative task registry.
+## in-memory FIFO scheduler and authoritative task registry.
 
 import std/[algorithm, asyncdispatch, deques, options, strutils, tables]
 
@@ -66,7 +66,7 @@ proc signalWork(queue: var TaskQueue) =
 proc enqueue*(queue: var TaskQueue; instruction: string;
               kind = tkImplement; requestId = none(string);
               source = none(TaskSource)): Task =
-  ## Store a task by ID and put only its ID in the FIFO scheduler.
+  ## store a task by ID and put only its ID in the FIFO scheduler.
   let normalizedInstruction = instruction.strip()
   if normalizedInstruction.len == 0:
     raise newException(ValueError, "task instruction must not be empty")
@@ -109,7 +109,7 @@ proc enqueue*(queue: var TaskQueue; instruction: string;
   queue.signalWork()
 
 proc takeNext*(queue: var TaskQueue): Option[Task] =
-  ## Dequeue FIFO work and transition the authoritative task to processing.
+  ## dequeue FIFO work and transition the authoritative task to processing.
   if queue.pending.len == 0:
     return none(Task)
 
@@ -120,7 +120,7 @@ proc takeNext*(queue: var TaskQueue): Option[Task] =
   some(task)
 
 proc waitForWork*(queue: var TaskQueue): Future[void] =
-  ## Return immediately if work exists; otherwise await the next enqueue.
+  ## return immediately when work exists, otherwise await the next enqueue.
   result = newFuture[void]("TaskQueue.waitForWork")
   if queue.pending.len > 0:
     result.complete()
@@ -128,7 +128,7 @@ proc waitForWork*(queue: var TaskQueue): Future[void] =
     queue.workWaiter = result
 
 proc notifyWorker*(queue: var TaskQueue) =
-  ## Wake an idle worker, primarily so it can observe shutdown.
+  ## wake an idle worker, primarily so it can observe shutdown.
   queue.signalWork()
 
 proc newTaskQueue*(): TaskQueueRef =

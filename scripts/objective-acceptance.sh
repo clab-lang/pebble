@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Operator-authored acceptance checks. The application implementation is generated during the run.
+# operator-authored acceptance checks for the generated application.
 set -eu
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 binary=${PEBBLE_OBJECTIVE_BIN:-"$repo/pebble"}

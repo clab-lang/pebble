@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Operator-owned cross-language check. No acceptance source is placed in the workspace.
+# run the operator-owned cross-language check outside the workspace.
 set -eu
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd)
 binary=${PEBBLE_OBJECTIVE_BIN:-"$repo/pebble"}
