@@ -1,8 +1,8 @@
 # Pebble
 
-A local-first coding harness for queuing source directives, reviewing model proposals, and evaluating bounded agent workflows.
+A local-first, human-directed coding assistant for queuing source directives and reviewing model proposals.
 
-Pebble queues local model requests from source-code directives and returns proposals for review. Its Swarm research commands test whether fresh contexts, targeted repair and deterministic verification help small models solve bounded tasks.
+Pebble queues local model requests from source-code directives and returns proposals for review. The bundled Swarm commands remain available for existing research workflows. LE SWARM is the independent project for new agent orchestration and workspace research.
 
 ## Build and test on Linux
 
@@ -76,6 +76,6 @@ Check that the model server is running and the model tag is installed. Workspace
 
 ## Roadmap
 
-See the phase documents for implemented research capabilities and limitations. Future work includes broader provider validation and repeatable evaluation on additional hardware.
+See the [Pebble roadmap](ROADMAP.md) for the editor and directive workflow and [shared-code ownership](docs/phase6-ownership.md) for the research command transition.
 
 See [benchmark methodology and results](docs/benchmark-results.md) for a bounded local run and its failures.

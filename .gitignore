@@ -25,3 +25,5 @@ PEBBLE_ROADMAP.md
 *.log
 *.jsonl
 *.exe
+
+/tests/endpoint_tests

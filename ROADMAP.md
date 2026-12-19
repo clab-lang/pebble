@@ -1,0 +1,14 @@
+# Pebble development roadmap
+
+Pebble is a human-directed local coding assistant. A directive creates a proposal. The developer inspects the result and chooses whether to apply it. The compatibility `pebble swarm` commands remain available during the ownership transition described in [shared-code ownership](docs/phase6-ownership.md).
+
+| Phase | Functionality | Regression checks and completion criteria |
+| --- | --- | --- |
+| VII · Durable task API | Persist task IDs, deduplication and explicit lifecycle transitions. Recover queued and interrupted work after restart. Define accept, decline, cancel and retry semantics before exposing them. | A restart test restores all entries in a fixture queue. Replaying 100 identical requests creates one task. Parallel conflicting transitions commit exactly once and unauthorized requests remain rejected. |
+| VIII · Editor workflow | Add a VSCodium extension for directive discovery, source context, inline answers, diffs and explicit accept or decline. Anchor proposals to buffer revisions. | A headless editor integration test completes an ask and an approved edit. Reject stale buffers, paths outside the opened workspace and repeat application without changing source files. A clean extension install completes the workflow without a hand-written API call. |
+| IX · Compiler-assisted directives | Evaluate proposals in a disposable workspace and return verified diagnostics with revision-bound patches. Keep the canonical source read-only until acceptance. | Frozen Nim fixtures exercise successful repair, rejected repair, rollback and syntax that the engine cannot repair. Report independent pass rate and tool cost against the same direct-generation baseline. Default adoption requires an improvement on held-out tasks at the same cap without unrelated edits. |
+| X · Live inference feedback | Stream previews and state updates, keep polling support, and provide cancellation and reconnect behavior. | Integration tests cover disconnect/reconnect, late fragments, stop, and terminal state consistency. Record time to first update and demonstrate that an interrupted edit never applies. |
+| XI · Small-model efficiency | Profile local models up to 1.5B, narrow source context and cap repeat calls. | Freeze tags, settings and tasks. Keep a change only if held-out acceptance is at least baseline with lower median prompt tokens or calls, or improves acceptance at the same budget. Report p50/p95 latency and provider failures. |
+| XII · Packaging and release | Build Linux packages and document install, state migration, upgrade and rollback. | A clean supported runner installs the package and completes fake and local-model smoke tests. Release CI publishes checksums, runs packaging regressions, and upgrades and rolls back a fixture queue. |
+
+Keep independent build and test scripts. Measure directive quality independently of LE SWARM's orchestration experiments.
