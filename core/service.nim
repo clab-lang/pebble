@@ -1,7 +1,12 @@
 ## local HTTP API for the task scheduler.
 
-import std/[asynchttpserver, asyncdispatch, httpcore, json, options,
+import std/[asyncdispatch, httpcore, json, options,
             strutils, sysrand, uri, sequtils]
+when compiles(newAsyncHttpServer(readTimeout = 10000)):
+  import std/asynchttpserver
+else:
+  import core/timedhttpserver as asynchttpserver
+
 import core/[backend, tasks, wire, worker]
 
 type ServiceState = ref object

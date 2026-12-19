@@ -29,3 +29,7 @@ THE SOFTWARE.
 [ MIT license: https://www.opensource.org/licenses/mit-license.php ]
 
 ```
+
+## Asynchronous HTTP server compatibility
+
+`core/timedhttpserver.nim` is derived from Nim 2.4.2's standard library `asynchttpserver.nim`, by Dominik Picheta and Nim contributors. It is included under the Nim MIT license reproduced above. Pebble uses it on older Nim versions to retain the request read deadline and body limit.
