@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "repair-even-sum",
+      "objective": "Sum only even integers. Preserve negative values and count duplicates.",
+      "starter": {
+        "nim": "proc solve*(xs: seq[int]): int =\n  for x in xs:\n    if x mod 2 != 0:\n      result += x",
+        "python": "def solve(xs):\n    return sum(x for x in xs if x % 2)"
+      },
+      "examples": [{"input":[1,2,-4,5],"expected":-2},{"input":[2,2,3],"expected":4}],
+      "holdout": [{"input":[],"expected":0},{"input":[3,-1],"expected":0},{"input":[0,-8,8,10],"expected":10},{"input":[-10,-10,3],"expected":-20}]
+    },
+    {
+      "id": "repair-positive-order",
+      "objective": "Keep only strictly positive values and preserve input order. Keep duplicates.",
+      "starter": {
+        "nim": "proc solve*(xs: seq[int]): seq[int] =\n  for x in xs:\n    if x >= 0:\n      result.add x",
+        "python": "def solve(xs):\n    return [x for x in xs if x >= 0]"
+      },
+      "examples": [{"input":[1,0,3,-1,1],"expected":[1,3,1]},{"input":[0,-4],"expected":[]}],
+      "holdout": [{"input":[],"expected":[]},{"input":[5,4,0,2],"expected":[5,4,2]},{"input":[-10,11,0,11],"expected":[11,11]},{"input":[0,0,1],"expected":[1]}]
+    }
+  ]
+}

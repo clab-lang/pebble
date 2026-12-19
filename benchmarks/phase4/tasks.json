@@ -1,0 +1,44 @@
+[
+  {
+    "id": "delimiter", "partition": "development", "language": "nim",
+    "objective": "Repair main.nim so it compiles and prints the integer returned by the twice procedure for its argument. Preserve existing behavior and function signatures.",
+    "files": {"main.nim": "proc twice(value: int): int\n  value * 2\necho twice(9)\n"},
+    "public": "nim check --hints:off --nimcache:/tmp/ncache main.nim",
+    "private": "nim c --hints:off --nimcache:/tmp/ncache --out:/out/app main.nim; test \"$(/out/app)\" = 18"
+  },
+  {
+    "id": "json-summary", "partition": "development", "language": "nim",
+    "objective": "Create main.nim, a Nim CLI that takes a name and an integer, and prints a valid JSON object with name as a string and count as an integer. Use only the standard library.",
+    "files": {},
+    "public": "nim check --hints:off --nimcache:/tmp/ncache main.nim",
+    "private": "nim c --hints:off --nimcache:/tmp/ncache --out:/out/app main.nim; /out/app 'a b' -37 | python3 -c 'import json,sys; assert json.load(sys.stdin)==dict(name=\"a b\",count=-37)'"
+  },
+  {
+    "id": "two-modules", "partition": "development", "language": "nim",
+    "objective": "Create mathops.nim exporting gcd of two nonnegative integers, main.nim reading two integers from CLI arguments and printing their gcd, and README.md documenting usage. Use only the Nim standard library.",
+    "files": {},
+    "public": "test -s README.md; nim check --hints:off --nimcache:/tmp/ncache main.nim",
+    "private": "test -s mathops.nim; test -s README.md; nim c --hints:off --nimcache:/tmp/ncache --out:/out/app main.nim; test \"$(/out/app 45 60)\" = 15; test \"$(/out/app 0 63)\" = 63; test \"$(/out/app 13 17)\" = 1"
+  },
+  {
+    "id": "reverse-repair", "partition": "evaluation", "language": "nim",
+    "objective": "Fix reverseCopy in transform.nim. Return a reversed copy without modifying the input. Preserve the public signature. The project uses Nim.",
+    "files": {"transform.nim": "proc reverseCopy*(values: seq[int]): seq[int] =\n  result = values\n"},
+    "public": "nim check --hints:off --nimcache:/tmp/ncache transform.nim",
+    "private": "cp transform.nim /tmp/transform.nim; printf '%s\n' 'import transform' 'let v = @[8, -3, 2]' 'doAssert reverseCopy(v) == @[2, -3, 8]' 'doAssert v == @[8, -3, 2]' 'doAssert reverseCopy(@[]).len == 0' > /tmp/test.nim; nim c -r --hints:off --nimcache:/tmp/ncache --out:/out/test /tmp/test.nim"
+  },
+  {
+    "id": "file-counter", "partition": "evaluation", "language": "nim",
+    "objective": "Build main.nim as a Nim application that increments a persistent integer counter in count.txt in the working directory and prints the new count. If the file is missing, start at zero. Include usage in README.md.",
+    "files": {},
+    "public": "test -s README.md; nim check --hints:off --nimcache:/tmp/ncache main.nim",
+    "private": "test -s README.md; nim c --hints:off --nimcache:/tmp/ncache --out:/out/app main.nim; cd /tmp; test \"$(/out/app)\" = 1; test \"$(/out/app)\" = 2; echo 14 > count.txt; test \"$(/out/app)\" = 15; test \"$(cat count.txt)\" = 15"
+  },
+  {
+    "id": "python-histogram", "partition": "evaluation", "language": "python",
+    "objective": "Implement histogram in counts.py. It accepts a sequence of strings and returns a dict mapping each distinct string to the number of occurrences. Preserve the signature and use Python standard library only.",
+    "files": {"counts.py": "def histogram(values):\n    raise NotImplementedError\n"},
+    "public": "python3 -c 'import ast; ast.parse(open(\"counts.py\").read())'",
+    "private": "PYTHONDONTWRITEBYTECODE=1 python3 -c 'from counts import histogram; assert histogram([])=={}; assert histogram([\"x\",\"X\",\"x\",\"\",\"ß\"])=={\"x\":2,\"X\":1,\"\":1,\"ß\":1}'"
+  }
+]

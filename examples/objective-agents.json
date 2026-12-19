@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "kind": "agent-definitions",
+  "roles": {
+    "architect": {"prompt": "Specify observable behavior and a concrete test plan."},
+    "engineer": {"prompt": "Keep fixes focused and prefer the standard library."},
+    "reviewer": {"prompt": "Look for input handling, persistence, and test coverage gaps."},
+    "repairer": {"prompt": "Use the first concrete failure to choose a targeted edit."}
+  }
+}

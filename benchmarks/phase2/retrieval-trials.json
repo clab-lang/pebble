@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "partition": "diagnostic",
+  "trials": [
+    {"id": "control"},
+    {"id": "compact", "prompt": "compact"},
+    {"id": "fewshot", "prompt": "fewshot"},
+    {"id": "retrieved", "prompt": "retrieved"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "kind": "agent-definitions",
+  "roles": {"repairer": {"prompt": "Prefer a small, compiler-grounded change and preserve unrelated code."}},
+  "specialists": [
+    {
+      "model": "qwen2.5-coder:1.5b-instruct-q4_K_M",
+      "provider": "ollama",
+      "languages": ["nim"],
+      "capabilities": ["syntax", "compiler-diagnostics", "standard-library"],
+      "context_bytes": 4200,
+      "after_failures": 1,
+      "prompt": "Check the exact Nim types and imports in the supplied diagnostic. Apply a minimal revision-checked patch."
+    }
+  ]
+}

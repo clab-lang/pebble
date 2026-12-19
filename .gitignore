@@ -1,0 +1,27 @@
+# Nim build output
+nimcache/
+tests/tests
+
+# Private project notes
+PEBBLE_ENGINEERING_GUIDE.md
+PEBBLE_ROADMAP.md
+/tests/swarm_tests
+/pebble
+/leswarm
+/.pebble-swarm/
+
+/tests/autonomy_tests
+
+/tests/phase4_tests
+
+/tests/phase5_tests
+
+# Local state, credentials and build products
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+*.jsonl
+*.exe

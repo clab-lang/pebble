@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "structured-records",
+      "objective": "Keep active records from the input list. Return a list of their names in input order. Active is a boolean.",
+      "examples": [{"input":[{"name":"B","active":true},{"name":"A","active":false}],"expected":["B"]}],
+      "holdout": [{"input":[],"expected":[]},{"input":[{"name":"C","active":false}],"expected":[]},{"input":[{"name":"Y","active":true},{"name":"X","active":true}],"expected":["Y","X"]}]
+    },
+    {
+      "id": "arithmetic-gcd",
+      "objective": "Input is a pair of nonnegative integers. Return their greatest common divisor, or zero if both are zero.",
+      "examples": [{"input":[16,12],"expected":4},{"input":[0,9],"expected":9}],
+      "holdout": [{"input":[0,0],"expected":0},{"input":[54,24],"expected":6},{"input":[7,11],"expected":1}]
+    },
+    {
+      "id": "logical-remainder",
+      "objective": "Input is an object with limit and rules. Each rule is [modulus, remainder]. Find the smallest integer from zero through limit satisfying every rule, or return -1.",
+      "examples": [{"input":{"limit":20,"rules":[[3,1],[2,0]]},"expected":4}],
+      "holdout": [{"input":{"limit":3,"rules":[[3,1],[2,0]]},"expected":-1},{"input":{"limit":40,"rules":[[5,3],[3,2]]},"expected":8},{"input":{"limit":2,"rules":[]},"expected":0}]
+    },
+    {
+      "id": "dependency-plan",
+      "objective": "Input maps task names to prerequisite name arrays. Return a complete valid order, choosing the alphabetically first available task at each step. Return [] if there is a cycle.",
+      "examples": [{"input":{"b":["a"],"a":[]},"expected":["a","b"]}],
+      "holdout": [{"input":{"c":["a"],"a":[],"b":[]},"expected":["a","b","c"]},{"input":{"a":["b"],"b":["a"]},"expected":[]},{"input":{"x":["y","z"],"y":["z"],"z":[]},"expected":["z","y","x"]}]
+    },
+    {
+      "id": "tool-routing",
+      "objective": "Input is a list of job objects with field kind. Return a list of tool names: sum uses calculator, sort uses list-sort, compare uses comparator, and other kinds use manual.",
+      "examples": [{"input":[{"kind":"sum"},{"kind":"sort"}],"expected":["calculator","list-sort"]}],
+      "holdout": [{"input":[{"kind":"compare"},{"kind":"draw"}],"expected":["comparator","manual"]},{"input":[],"expected":[]},{"input":[{"kind":"sort"},{"kind":"compare"},{"kind":"sum"}],"expected":["list-sort","comparator","calculator"]}]
+    }
+  ]
+}

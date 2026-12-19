@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "categories": {
+    "nim.repair": {
+      "preferred": ["qwen2.5-coder:1.5b-instruct-q4_K_M"],
+      "fallback": ["qwen2.5-coder:7b", "qwen3.5:4b"]
+    },
+    "python.implementation": {
+      "preferred": ["qwen2.5-coder:7b"],
+      "fallback": ["qwen2.5-coder:3b-instruct-q4_K_M"]
+    }
+  }
+}

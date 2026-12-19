@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "partition": "development",
+  "trials": [
+    {
+      "id": "control"
+    },
+    {
+      "id": "greedy",
+      "settings": {
+        "temperature": 0.0
+      }
+    },
+    {
+      "id": "sample",
+      "settings": {
+        "temperature": 0.7,
+        "topP": 0.9,
+        "topK": 30
+      }
+    },
+    {
+      "id": "temperature",
+      "settings": {
+        "temperature": 0.7
+      }
+    },
+    {
+      "id": "top-p",
+      "settings": {
+        "topP": 0.9
+      }
+    },
+    {
+      "id": "top-k",
+      "settings": {
+        "topK": 30
+      }
+    },
+    {
+      "id": "large-output",
+      "budget": {
+        "perCall": 128
+      }
+    },
+    {
+      "id": "compact",
+      "prompt": "compact"
+    },
+    {
+      "id": "fewshot",
+      "prompt": "fewshot"
+    },
+    {
+      "id": "free-json",
+      "output": "freeJson"
+    },
+    {
+      "id": "json-mode",
+      "output": "jsonMode"
+    },
+    {
+      "id": "pseudocode",
+      "output": "pseudocode"
+    },
+    {
+      "id": "context",
+      "settings": {
+        "context": 1024
+      }
+    },
+    {
+      "id": "stop",
+      "settings": {
+        "stops": [
+          "<END>"
+        ]
+      }
+    },
+    {
+      "id": "seed",
+      "budget": {
+        "seed": 101
+      }
+    },
+    {
+      "id": "coder",
+      "model": "qwen2.5-coder:0.5b-instruct-q4_K_M"
+    },
+    {
+      "id": "q5",
+      "model": "qwen2.5:0.5b-instruct-q5_K_M"
+    },
+    {
+      "id": "q6",
+      "model": "qwen2.5:0.5b-instruct-q6_K"
+    },
+    {
+      "id": "q8",
+      "model": "qwen2.5:0.5b-instruct-q8_0"
+    },
+    {
+      "id": "fp16",
+      "model": "qwen2.5:0.5b-instruct-fp16"
+    },
+    {
+      "id": "worker-repair",
+      "strategy": "persistent"
+    },
+    {
+      "id": "inspector-repair",
+      "strategy": "swarm-persistent"
+    },
+    {
+      "id": "independent-two",
+      "strategy": "swarm"
+    }
+  ]
+}
