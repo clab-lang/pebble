@@ -1,7 +1,9 @@
 ## non-streaming OpenAI-compatible chat backend.
 
 import std/[asyncdispatch, httpclient, json, options, os, strutils, uri]
-import core/tasks
+import core/[boundedhttp, tasks]
+
+const responseLimit = 2 * 1024 * 1024
 
 type
   BackendConfig* = object
@@ -14,7 +16,8 @@ type
 
   ModelBackend* = ref object
     config: BackendConfig
-    client: AsyncHttpClient
+    closed: bool
+    connections: seq[AsyncHttpClient]
 
 proc defaultBackendConfig*(): BackendConfig =
   BackendConfig(
@@ -35,11 +38,12 @@ proc newModelBackend*(config = defaultBackendConfig()): ModelBackend =
        not (endpoint.scheme == "http" and endpoint.hostname in ["localhost", "127.0.0.1", "::1"])):
     raise newException(ValueError, "Model endpoint must use HTTPS or loopback HTTP without credentials, query or fragment")
   result = ModelBackend(config: config)
-  result.client = newAsyncHttpClient(maxRedirects = 0, maxBodySize = 2 * 1024 * 1024)
 
 proc close*(backend: ModelBackend) =
-  if not backend.isNil and not backend.client.isNil:
-    backend.client.close()
+  if not backend.isNil:
+    backend.closed = true
+    for connection in backend.connections:
+      connection.close()
 
 proc modelName*(backend: ModelBackend): string =
   if backend.isNil: "" else: backend.config.model
@@ -63,8 +67,13 @@ proc makeMessages(task: Task): JsonNode =
   ]
 
 proc generate*(backend: ModelBackend; task: Task): Future[string] {.async.} =
-  if backend.isNil:
-    raise newException(BackendError, "model backend is not configured")
+  if backend.isNil or backend.closed:
+    raise newException(BackendError, "model backend is not available")
+  let client = newBoundedClient(responseLimit)
+  backend.connections.add client
+  defer:
+    client.close()
+    backend.connections.del(backend.connections.find(client))
 
   var headers = newHttpHeaders([("Content-Type", "application/json")])
   if backend.config.apiKey.len > 0:
@@ -78,15 +87,24 @@ proc generate*(backend: ModelBackend; task: Task): Future[string] {.async.} =
   let baseUrl = backend.config.baseUrl.strip(leading = false, trailing = true,
     chars = {'/'})
   let response = try:
-    await backend.client.request(baseUrl & "/chat/completions", HttpPost,
+    await client.request(baseUrl & "/chat/completions", HttpPost,
       $payload, headers)
+  except CatchableError:
+    raise newException(BackendError, "model endpoint request failed")
+
+  let status = try:
+    response.code
+  except CatchableError:
+    raise newException(BackendError, "model endpoint returned an invalid status")
+  if not status.is2xx:
+    raise newException(BackendError, "model endpoint returned HTTP " & $status)
+
+  let body = try:
+    await response.boundedBody(responseLimit).readAll()
   except CatchableError as error:
-    raise newException(BackendError, "model endpoint request failed: " & error.msg)
-
-  if response.code.is4xx or response.code.is5xx:
-    raise newException(BackendError, "model endpoint returned HTTP " & $response.code)
-
-  let body = await response.body
+    let message = if "limit" in error.msg: "model response exceeded the body limit"
+      else: "model endpoint returned an invalid response body"
+    raise newException(BackendError, message)
   var parsed: JsonNode
   try:
     parsed = parseJson(body)

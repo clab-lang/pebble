@@ -1,6 +1,9 @@
 ## OpenAI-compatible provider for explicitly configured loopback model servers.
 import std/[asyncdispatch, httpclient, json, monotimes, strutils, uri]
+import core/boundedhttp
 import core/swarm/ollama
+
+const responseLimit = 512 * 1024
 
 type CompatibleProvider* = object
   base*: string
@@ -21,14 +24,14 @@ proc readWithin[T](future: Future[T]; deadline: MonoTime): Future[T] {.async.} =
 
 proc request(provider: CompatibleProvider; endpoint: string; payload: JsonNode;
     deadline: MonoTime): Future[JsonNode] {.async.} =
-  let client = newAsyncHttpClient(maxRedirects = 0, maxBodySize = 512 * 1024)
+  let client = newBoundedClient(responseLimit)
   defer: client.close()
   let answer = if payload.isNil: await client.get(provider.base & endpoint).readWithin(deadline)
     else: await client.request(provider.base & endpoint, HttpPost, $payload,
       newHttpHeaders([("Content-Type", "application/json")])).readWithin(deadline)
   if answer.code != Http200:
     raise newException(IOError, "Compatible provider returned " & $answer.code)
-  return parseJson(await answer.body.readWithin(deadline))
+  return parseJson(await answer.boundedBody(responseLimit).readAll().readWithin(deadline))
 
 proc discover*(provider: CompatibleProvider; deadline: MonoTime): Future[seq[string]] {.async.} =
   let answer = await provider.request("/models", nil, deadline)

@@ -1,5 +1,9 @@
 ## native Ollama API for constrained and streaming inference on loopback.
-import std/[asyncdispatch, asyncstreams, httpclient, json, monotimes, strutils]
+import std/[asyncdispatch, httpclient, json, monotimes, strutils]
+
+import core/boundedhttp
+
+const responseLimit = 2 * 1024 * 1024
 
 type
   Stopped* = object of CatchableError
@@ -36,7 +40,7 @@ proc guard[T](pending: Future[T]; deadline: MonoTime): Future[T] {.async.} =
   return pending.read()
 
 proc client(): AsyncHttpClient =
-  newAsyncHttpClient(maxRedirects = 0, maxBodySize = 2 * 1024 * 1024)
+  newBoundedClient(responseLimit)
 
 proc catalog*(path: string; deadline: MonoTime): Future[JsonNode] {.async.} =
   if path notin ["/api/tags", "/api/ps", "/api/version"]:
@@ -46,7 +50,7 @@ proc catalog*(path: string; deadline: MonoTime): Future[JsonNode] {.async.} =
   let response = await guard(http.get(endpoint & path), deadline)
   if response.code != Http200:
     raise newException(IOError, "Ollama returned " & $response.code)
-  return parseJson(await guard(response.body, deadline))
+  return parseJson(await guard(response.boundedBody(responseLimit).readAll(), deadline))
 
 proc modelInfo*(catalog: JsonNode; name: string; strict: bool): JsonNode =
   let models = catalog{"models"}
@@ -111,10 +115,11 @@ proc chat*(model: string; messages, format: JsonNode; seed, cap: int;
     $payload, newHttpHeaders([("Content-Type", "application/json")])), deadline)
   if response.code != Http200:
     raise newException(IOError, "Ollama generation returned " & $response.code)
+  let body = response.boundedBody(responseLimit)
   var buffer: string
   var reply: Reply
   while true:
-    let (available, fragment) = await guard(response.bodyStream.read(), deadline)
+    let (available, fragment) = await guard(body.read(), deadline)
     if not available: break
     buffer.add fragment
     var start = 0
@@ -139,6 +144,6 @@ proc pull*(model: string; deadline: MonoTime): Future[void] {.async.} =
     newHttpHeaders([("Content-Type", "application/json")])), deadline)
   if response.code != Http200:
     raise newException(IOError, "Ollama model download returned " & $response.code)
-  let result = parseJson(await guard(response.body, deadline))
+  let result = parseJson(await guard(response.boundedBody(responseLimit).readAll(), deadline))
   if result{"status"}.getStr != "success":
     raise newException(IOError, result{"error"}.getStr("Ollama did not finish the download."))
