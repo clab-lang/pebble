@@ -65,7 +65,7 @@ The LE SWARM terminal renders a monochrome Braille orbital view from dispatch, c
 
 ## Reproduction
 
-Build with `nimble buildCli` and run `nimble test`. The experimental Ollama tags are Qwen2.5 0.5B Instruct Q4_K_M, Q5_K_M, Q6_K, Q8_0 and FP16, and Qwen2.5-Coder 0.5B Instruct Q4_K_M. The 1.5B reference only runs through the explicit standalone command. [Ollama base-model variants](https://ollama.com/library/qwen2.5/tags), [Ollama Coder variants](https://ollama.com/library/qwen2.5-coder/tags)
+Build with `nimble buildCli` and run `nimble test`. The experimental Ollama tags are Qwen2.5 0.5B Instruct Q4_K_M, Q5_K_M, Q6_K, Q8_0 and FP16, and Qwen2.5-Coder 0.5B Instruct Q4_K_M. Select the 1.5B reference with `--model=TAG` without `--strict-500m`. [Ollama base-model variants](https://ollama.com/library/qwen2.5/tags), [Ollama Coder variants](https://ollama.com/library/qwen2.5-coder/tags)
 
 ```sh
 ./pebble swarm benchmark benchmarks/list-pipelines.json --strict-500m --trace

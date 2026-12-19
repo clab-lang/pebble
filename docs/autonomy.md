@@ -5,7 +5,7 @@
 Build with `nimble buildCli`. Start Ollama and check the installed models with
 `./pebble swarm models`.
 
-Launch `./leswarm` for Scout conversation. The workspace objective modes are
+Launch `./pebble swarm tui` for Scout conversation. The workspace objective modes are
 `/mode swarm` and `/mode overdrive`. Use `/workspace PATH` to choose a project,
 then enter an objective. Workspace objectives start with read access. Choosing
 `/permissions edit` after setting a workspace authorizes text creation and
